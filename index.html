@@ -1,0 +1,532 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freshers Day 2026 | Swarnandhra</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #050510;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* Animated background */
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+    radial-gradient(circle at 20% 30%, #6500ff55, transparent 40%),
+    radial-gradient(circle at 80% 70%, #ff008855, transparent 40%),
+    linear-gradient(135deg, #050510, #100024, #02020a);
+    animation: bgMove 8s infinite alternate;
+}
+
+@keyframes bgMove {
+    from { filter: hue-rotate(0deg); }
+    to { filter: hue-rotate(50deg); }
+}
+
+.particles span {
+    position: fixed;
+    bottom: -20px;
+    width: 5px;
+    height: 5px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 15px #ff00ff;
+    animation: floatUp 10s linear infinite;
+    z-index: -1;
+}
+
+.particles span:nth-child(1) { left: 10%; animation-delay: 0s; }
+.particles span:nth-child(2) { left: 30%; animation-delay: 2s; }
+.particles span:nth-child(3) { left: 50%; animation-delay: 4s; }
+.particles span:nth-child(4) { left: 70%; animation-delay: 1s; }
+.particles span:nth-child(5) { left: 90%; animation-delay: 3s; }
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 0; }
+    30% { opacity: 1; }
+    100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+/* Main container */
+.container {
+    min-height: 100vh;
+    text-align: center;
+    padding: 45px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.welcome {
+    font-size: 17px;
+    letter-spacing: 4px;
+    color: #ffd6ff;
+    animation: fadeDown 1.5s ease;
+}
+
+@keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+    font-size: clamp(30px, 7vw, 75px);
+    font-weight: 900;
+    font-family: 'Orbitron', sans-serif;
+    margin: 25px 0;
+    line-height: 1.3;
+    background: linear-gradient(90deg, #fff, #ff00e6, #00eaff, #fff);
+    background-size: 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 4s linear infinite, zoomIn 1.5s ease;
+    text-shadow: 0 0 30px #ff00ff55;
+}
+
+@keyframes shine {
+    0% { background-position: 0%; }
+    100% { background-position: 300%; }
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.6); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.subtitle {
+    font-size: clamp(25px, 5vw, 45px);
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 0 0 15px #ff00ff;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    50% { text-shadow: 0 0 35px #ff00ff, 0 0 60px #00eaff; }
+}
+
+.message {
+    max-width: 750px;
+    margin: 25px auto;
+    font-size: 17px;
+    color: #ded3ff;
+    line-height: 1.9;
+}
+
+.tag {
+    display: inline-block;
+    padding: 10px 25px;
+    border: 1px solid #ff00ff;
+    border-radius: 30px;
+    color: #fff;
+    box-shadow: 0 0 15px #ff00ff66;
+    margin-top: 15px;
+}
+
+/* Countdown */
+.countdown-box {
+    margin: 35px auto;
+    padding: 30px 20px;
+    width: min(100%, 750px);
+    border: 1px solid #a600ff;
+    border-radius: 25px;
+    background: #ffffff0b;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 0 35px #8800ff44;
+}
+
+.countdown-box h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 20px;
+    margin-bottom: 25px;
+    color: #ffbaff;
+}
+
+.timer {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.time {
+    min-width: 105px;
+    padding: 15px 10px;
+    background: #ffffff12;
+    border: 1px solid #ff00ff66;
+    border-radius: 15px;
+}
+
+.time span {
+    display: block;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 30px;
+    font-weight: bold;
+    color: #00eaff;
+}
+
+.time small {
+    color: #ddd;
+    letter-spacing: 2px;
+}
+
+button {
+    margin-top: 25px;
+    padding: 17px 45px;
+    border: none;
+    border-radius: 50px;
+    color: white;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    background: linear-gradient(90deg, #ff00cc, #6500ff);
+    box-shadow: 0 0 25px #ff00cc88;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 45px #ff00cc;
+}
+
+button:disabled {
+    opacity: 0.7;
+    cursor: default;
+}
+
+/* Celebration */
+#celebration {
+    display: none;
+    margin: 30px auto;
+    padding: 25px;
+    animation: zoomIn 1s ease;
+}
+
+#celebration h2 {
+    font-size: clamp(25px, 5vw, 50px);
+    color: #ffe600;
+    text-shadow: 0 0 25px orange;
+    animation: pulse 1s infinite;
+}
+
+#celebration p {
+    margin-top: 15px;
+    font-size: 22px;
+}
+
+/* Event details */
+.details {
+    width: min(100%, 800px);
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 20px;
+    background: #ffffff0b;
+    border: 1px solid #00eaff77;
+    box-shadow: 0 0 25px #00eaff33;
+}
+
+.details h2 {
+    font-size: 28px;
+    color: #00eaff;
+    margin-bottom: 20px;
+}
+
+.details p {
+    margin: 14px 0;
+    font-size: 16px;
+}
+
+/* Credits */
+footer {
+    margin-top: 40px;
+    padding: 30px 10px;
+    width: 100%;
+    border-top: 1px solid #ffffff33;
+    color: #d5c5ff;
+    letter-spacing: 2px;
+}
+
+footer h3 {
+    color: #ff00dd;
+    margin-bottom: 15px;
+}
+
+footer strong {
+    color: white;
+    font-size: 20px;
+}
+
+footer .swag {
+    font-size: 25px;
+    margin-top: 15px;
+}
+
+/* Mobile */
+@media(max-width: 500px) {
+    .welcome { font-size: 12px; letter-spacing: 2px; }
+    .time { min-width: 75px; }
+    .time span { font-size: 22px; }
+    .message { font-size: 14px; }
+    .details { padding: 20px 10px; }
+}
+
+/* Confetti */
+.confetti {
+    position: fixed;
+    top: -15px;
+    width: 10px;
+    height: 15px;
+    z-index: 99;
+    animation: fall 4s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(900deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="particles">
+    <span></span><span></span><span></span>
+    <span></span><span></span>
+</div>
+
+<div class="container">
+
+    <p class="welcome">
+        ✨ A WARM WELCOME TO ALL OUR FRESHERS ✨
+    </p>
+
+    <div class="tag">🎓 THE BIGGEST CELEBRATION OF THE YEAR 🎓</div>
+
+    <h1>
+        SWARNANDHRA<br>
+        COLLEGE OF ENGINEERING<br>
+        AND TECHNOLOGY
+    </h1>
+
+    <div class="subtitle">
+        🔥 FRESHERS DAY 2026 🔥
+    </div>
+
+    <p class="message">
+        Hey Freshers! ❤️<br>
+        Your college journey is about to become unforgettable!
+        Get ready for unlimited fun, crazy memories, music,
+        dance, friendship and unforgettable moments.
+
+        <br><br>
+        We warmly invite you to be here and make this day
+        one of the most memorable days of your college life.
+
+        <br><br>
+        ARE YOU READY TO ROCK THE STAGE? 🚀
+    </p>
+
+    <div class="countdown-box">
+
+        <h2>⏳ THE WAIT IS ALMOST OVER!</h2>
+
+        <div class="timer">
+
+            <div class="time">
+                <span id="days">00</span>
+                <small>DAYS</small>
+            </div>
+
+            <div class="time">
+                <span id="hours">00</span>
+                <small>HOURS</small>
+            </div>
+
+            <div class="time">
+                <span id="minutes">00</span>
+                <small>MINUTES</small>
+            </div>
+
+            <div class="time">
+                <span id="seconds">00</span>
+                <small>SECONDS</small>
+            </div>
+
+        </div>
+
+        <button id="startBtn" onclick="startCountdown()">
+            LET'S GO 🚀
+        </button>
+
+        <p id="status" style="margin-top:15px;color:#d7c5ff;">
+            Click LET'S GO to start the countdown!
+        </p>
+
+    </div>
+
+    <div id="celebration">
+        <h2>🎉 FRESHERS DAY IS FINALLY HERE! 🎉</h2>
+        <p>LET'S GOOOOOO! 🔥🚀🥳</p>
+        <p>THE WAIT IS OVER. TIME TO MAKE MEMORIES!</p>
+    </div>
+
+    <div class="details">
+
+        <h2>📍 EVENT DETAILS</h2>
+
+        <p>📅 <strong>Date:</strong> 19 December 2026</p>
+
+        <p>⏰ <strong>Starting Time:</strong> Morning 9:00 AM</p>
+
+        <p>🏁 <strong>Ending Time:</strong> Evening 4:00 PM</p>
+
+        <p>📍 <strong>Venue:</strong> Swarnandhra College,
+        Seetharampuram, Narsapur.</p>
+
+    </div>
+
+    <footer>
+
+        <h3>⚡ POWERED BY ⚡</h3>
+
+        <strong>
+            DIPLOMA 2ND YEAR AIML STUDENTS
+        </strong>
+
+        <div class="swag">
+            😎🔥👑🚀💥
+        </div>
+
+        <p style="margin-top:15px;">
+            MADE WITH ❤️ & ATTITUDE
+        </p>
+
+        <p style="margin-top:10px;font-size:12px;">
+            © 2026 SWARNANDHRA FRESHERS DAY
+        </p>
+
+    </footer>
+
+</div>
+
+<script>
+
+// Target: 19 December 2026, 9:00 AM (local time)
+const targetDate = new Date(2026, 11, 19, 9, 0, 0).getTime();
+
+let countdownInterval = null;
+let started = false;
+
+function startCountdown() {
+
+    if (started) return;
+
+    started = true;
+
+    const button = document.getElementById("startBtn");
+    const status = document.getElementById("status");
+
+    button.disabled = true;
+    button.innerHTML = "COUNTDOWN STARTED 🔥";
+
+    status.innerHTML = "🔥 LET THE EXCITEMENT BEGIN! 🔥";
+
+    updateCountdown();
+
+    countdownInterval = setInterval(updateCountdown, 1000);
+}
+
+function updateCountdown() {
+
+    const now = new Date().getTime();
+    const difference = targetDate - now;
+
+    if (difference <= 0) {
+
+        clearInterval(countdownInterval);
+
+        document.getElementById("days").innerHTML = "00";
+        document.getElementById("hours").innerHTML = "00";
+        document.getElementById("minutes").innerHTML = "00";
+        document.getElementById("seconds").innerHTML = "00";
+
+        document.getElementById("celebration").style.display = "block";
+
+        document.getElementById("status").innerHTML =
+            "🔥 THE MOMENT WE HAVE BEEN WAITING FOR! 🔥";
+
+        document.getElementById("startBtn").innerHTML =
+            "FRESHERS DAY IS HERE! 🎉";
+
+        launchConfetti();
+
+        return;
+    }
+
+    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((difference / (1000 * 60)) % 60);
+    const seconds = Math.floor((difference / 1000) % 60);
+
+    document.getElementById("days").innerHTML = days;
+    document.getElementById("hours").innerHTML = hours;
+    document.getElementById("minutes").innerHTML = minutes;
+    document.getElementById("seconds").innerHTML = seconds;
+}
+
+// Confetti celebration
+function launchConfetti() {
+
+    const colors = [
+        "#ff00cc", "#00eaff", "#ffe600",
+        "#00ff88", "#ffffff", "#ff6600"
+    ];
+
+    for (let i = 0; i < 180; i++) {
+
+        const piece = document.createElement("div");
+
+        piece.className = "confetti";
+
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.backgroundColor =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        piece.style.animationDuration =
+            (Math.random() * 3 + 2) + "s";
+
+        piece.style.animationDelay =
+            Math.random() * 2 + "s";
+
+        document.body.appendChild(piece);
+
+        setTimeout(() => piece.remove(), 7000);
+    }
+}
+
+</script>
+
+</body>
+</html>
